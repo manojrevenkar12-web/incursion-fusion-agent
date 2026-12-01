@@ -1,0 +1,21 @@
+{
+ "reports/heldout.json": "3b56dcf9d2ef3a40fec287487ad0209e48aeeefa5f64054c63d58861fac283e6",
+ "config/world.yaml": "33a2c267addfa8fdd5702e426d4ce54fcee638d2b50bdbb6ea6c5bf05f4bfdac",
+ "config/platform.yaml": "30ee050dfaaa41353029a25619187e02f2736c60142829490499794835fb798f",
+ "config/model.yaml": "6fb71ee0c58a202225ace5a72cd3311f4a191d20594e3d97ab5f42e177a4c1cc",
+ "src/fusion/core/schemas.py": "cd371db8d6dfa85535d64bf248c8c5a8fa90538fc3f38350112e248f1a9dd419",
+ "src/fusion/core/settings.py": "1a976a8b13aaa08966e9781735dc5641aaf6ce8b4b329ba4e544845f1e19ec42",
+ "src/fusion/core/geo.py": "e5daca8bf73c69075f218008a84f96e4fcb25fa73ce72e7af9bebd783ff8ad77",
+ "src/fusion/core/graph.py": "fabc5020f674a75e3da8b9685606224b199f42d8c5d58fc4fd34eee02311dedc",
+ "src/fusion/core/guard.py": "fb6931605108adc3d0217d8af69e2b6d80896847867e6dd233936adbb6b23eeb",
+ "src/fusion/core/model.py": "cc6673f804ea7b75c5ea0f6399f52bb6933134ab346bb828efc3ff769dcea1a9",
+ "src/fusion/core/tools.py": "40f9a413c0497dcb51b41e42ac4d460c83120e90a085b5d2d0f50fe3fe66a5dd",
+ "src/fusion/core/orchestrator.py": "2fe4d1ac0c47e9130ff04cbdb8730de498a2dc29435d9abe7919b9e76ca8ad95",
+ "src/fusion/core/agent_loop.py": "03c0472a526d70fe46449f27e12c647edfb90d60baa7e48104829a850ca39fef",
+ "src/fusion/core/evals.py": "4158e8392a6ced8088d01acb9173bfc9473aeeb01645749c087f84c9169e1200",
+ "src/fusion/world/scenario.py": "70a01608c51fa67b20fff5e7b9f134cbe8c39f9c047b16bf7818f8548493bff8",
+ "src/fusion/lab/simmodel.py": "7cf75842459e4c86498082147f60dd3dd5ab719e6e0ffb373d5ded80b2fe6d76",
+ "src/fusion/lab/run.py": "cf443edb9fd34d0f236423f5b843f44b14f6f54d39317ce9c8db80928e1bdce0",
+ "src/fusion/lab/experiments.py": "04771f355cdca685890506e78561aad646d453f0018ebc1e23ea17a67821c27b",
+ "src/fusion/lab/evalrun.py": "27d4c4b886d891816577e4dc2bb6f17f6fea8fe4d83778a519b9f9fc3be159d4"
+}

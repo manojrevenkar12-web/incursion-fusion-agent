@@ -1,0 +1,52 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install -e ".[dev,mcp]"
+      - run: ruff check src tests scripts
+      - run: mypy
+      - run: pytest -q
+      - name: API streams AG-UI events
+        run: |
+          fusion serve & sleep 5
+          curl -sf localhost:8810/health | grep -q AIRPORT-N
+          curl -sfN -X POST localhost:8810/v1/assess -H 'content-type: application/json' \
+            -d '{"site_id":"SUBSTATION-7","t0":0,"t1":21600}' | grep -q RUN_FINISHED
+      - name: behavioural evals on the simulated model
+        run: fusion evals --reps 5
+  heldout-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: standard library only
+        run: python scripts/lock.py
+  ui:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fusion:ci .
+      - name: container serves with no network
+        run: |
+          docker run -d --name api --network none fusion:ci
+          sleep 6
+          docker exec api python -c "import urllib.request;print(urllib.request.urlopen('http://127.0.0.1:8810/health').read())"

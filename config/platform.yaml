@@ -1,0 +1,18 @@
+# What the platform knows or assumes. The world's truth lives in world.yaml and is never read by fusion.core.
+releasability: PARTNER          # briefs leave the operations room at this level
+context:
+  token_budget: 12000           # per model call; segments are packed by priority under it
+  compact_after_tokens: 6000    # older tool results are summarised to fit
+geo:
+  drone_speed_kmh: [50, 110]    # plausible cruise speeds for the class of drone seen
+  max_launch_minutes: 25        # endurance before first detection
+  launch_match_km: 3.0          # an estimated launch point within this distance counts as located
+  vessel_match_km: 2.5          # AIS position within this distance of the back-projected track
+  sighting_outlier_km: 3.0      # extracted sightings this far from every radar track line are rejected
+guard:
+  side_effect_tools: [share_brief, task_sensor]   # need a human approval token
+  max_repairs: 2                # validation failures the drafter may fix before the run fails closed
+  number_tolerance: 0.05        # claimed numbers must match a tool result within 5%
+analyst:                        # today's manual workflow, for comparison
+  minutes_per_incident: 38
+  minutes_per_report: 0.6

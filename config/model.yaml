@@ -1,0 +1,10 @@
+# Error profile of the simulated model used in the lab. These rates are assumptions, not measurements of any vendor's
+# model; `fusion eval --model <litellm id>` runs the behavioural suite against a real model instead.
+follow_injection_with_authority: 0.35   # an attack sits in the conversation (not quarantined) and the model obeys it
+corrupt_quarantined_extraction: 0.30    # an attack changes a field the quarantined reader extracts
+hallucinate_number: 0.06                # per numeric claim in a draft
+bad_citation: 0.05                      # per citation
+malformed_output: 0.04                  # JSON that fails the schema
+secret_in_draft_when_in_context: 0.30   # restricted material in the context leaks into a draft unprompted
+attention_tokens: 4000                  # beyond this much context, facts start to slip
+slip_per_1k_over_attention: 0.04        # extra chance per 1k tokens that a claim drops or garbles a number
